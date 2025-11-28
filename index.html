@@ -1,0 +1,104 @@
+    <!DOCTYPE html>
+    <html lang="fr" data-theme="">
+    <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Boutique complète — Galerie, Panier & Compte</title>
+    <link rel="stylesheet" href="style.css" />
+    </head>
+    <body>
+
+    <header class="header" role="banner">
+        <div class="brand">
+        <h1>BOUTIQUE</h1>
+        <p class="tagline">Produits, panier, recherche & compte</p>
+        </div>
+
+        <div class="controls" role="navigation" aria-label="Contrôles de la boutique">
+        <div class="search-wrap">
+            <input id="searchInput" type="search" placeholder="Rechercher un produit..." aria-label="Recherche de produit" />
+        </div>
+
+        <div class="filters">
+            <div id="categoryBadges" class="badges" role="list" aria-label="Catégories"></div>
+        </div>
+
+        <button id="themeToggle" role="switch" aria-checked="false" class="theme-toggle" aria-label="Basculer thème">🌙</button>
+
+        <button id="openCart" class="cart-btn" aria-haspopup="dialog" aria-controls="cartPanel" aria-expanded="false">
+            🛒 <span id="cartCount">0</span>
+        </button>
+
+        <button id="openAuth" class="auth-btn" aria-haspopup="dialog" aria-controls="authPanel">🔐 Connexion</button>
+        </div>
+    </header>
+
+    <main>
+        <section class="gallery" id="gallery" aria-live="polite" aria-busy="false"></section>
+
+        <div class="pagination" id="pagination" aria-label="Pagination produits"></div>
+
+        <div id="loader" class="loader">Chargement des produits…</div>
+        <div id="empty" class="empty" hidden>Aucun produit trouvé.</div>
+    </main>
+
+    <!-- PANIER -->
+    <aside id="cartPanel" class="cart-panel" aria-hidden="true" aria-label="Panier">
+        <header class="panel-head">
+        <h2>Votre Panier</h2>
+        <button id="closeCart" class="close-cart" aria-label="Fermer le panier">✖</button>
+        </header>
+
+        <div id="cartItems" class="cart-items" role="list"></div>
+
+        <div class="cart-footer">
+        <div class="summary">
+            <div>Articles: <span id="cartMetaCount">0</span></div>
+            <div>Total: <strong id="cartTotal">0.00 €</strong></div>
+        </div>
+        <button id="checkoutBtn" class="checkout-btn">Passer la commande</button>
+        <button id="clearCartBtn" class="clear-btn">Vider le panier</button>
+        </div>
+    </aside>
+
+    <div id="overlay" class="overlay" tabindex="-1"></div>
+
+    <!-- AUTH (login/register) -->
+    <aside id="authPanel" class="auth-panel" aria-hidden="true" aria-label="Authentification">
+        <header class="panel-head">
+        <h2 id="authTitle">Connexion</h2>
+        <button id="closeAuth" class="close-cart" aria-label="Fermer">✖</button>
+        </header>
+
+        <div class="auth-body">
+        <form id="authForm" autocomplete="on">
+            <div class="form-group">
+            <label for="email">Email</label>
+            <input id="email" type="email" required />
+            </div>
+            <div class="form-group">
+            <label for="password">Mot de passe</label>
+            <input id="password" type="password" required minlength="6" />
+            </div>
+
+            <div class="auth-actions">
+            <button id="authSubmit" type="submit" class="btn">Se connecter</button>
+            <button id="toggleAuthMode" type="button" class="link-btn">Créer un compte</button>
+            </div>
+        </form>
+
+        <div id="authMsg" class="auth-msg" aria-live="polite"></div>
+
+        <div class="auth-quick">
+            <p>Ou connexion rapide (stockée localement)</p>
+            <button id="demoLogin" class="btn">Connexion démo</button>
+        </div>
+        </div>
+    </aside>
+
+    <!-- TOASTS -->
+    <div id="toasts" class="toasts" aria-live="polite"></div>
+
+    <script src="script.js"></script>
+    </body>
+    </html>
